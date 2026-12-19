@@ -460,7 +460,10 @@ export default function App() {
                     className="w-24 h-auto object-contain"
                   />
                 </div>
-                <p className="font-times text-xs text-wedding-gold-dark tracking-[0.2em] uppercase font-bold mb-3 relative z-10">
+                <p className="font-sans text-[10px] text-wedding-text-light tracking-widest uppercase relative z-10">
+                  Event Conceptualised by
+                </p>
+                <p className="font-times text-xs text-wedding-gold-dark tracking-[0.2em] uppercase font-bold mt-0.5 mb-3 relative z-10">
                   RAKS ENTERTAINMENT
                 </p>
                 <p className="font-sans text-[10px] text-wedding-text-light tracking-widest uppercase relative z-10">
