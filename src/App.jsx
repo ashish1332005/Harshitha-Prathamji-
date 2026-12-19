@@ -3,6 +3,7 @@ import { ChevronDown, Phone, Volume2, VolumeX } from 'lucide-react';
 import ScratchCard from './components/ScratchCard.jsx';
 import Countdown from './components/Countdown.jsx';
 import Timeline from './components/Timeline.jsx';
+import StoryCarousel from './components/StoryCarousel.jsx';
 
 const RSVP_CONTACTS = [
   { name: 'Manoj Katariya', phone: '98453 51477', tel: '+919845351477' },
@@ -252,7 +253,7 @@ export default function App() {
                     G/D of Lt. Smt. Suraj Bai &amp; Lt. Shri. Madanlalji Katariya
                   </p>
                   <p className="text-[11px] text-wedding-text-medium font-medium leading-relaxed max-w-[260px] mx-auto">
-                    D/O Smt. Suman &amp; Shri. Rajesh Katariya
+                    D/O Suman &amp; Rajesh Katariya
                   </p>
                 </div>
 
@@ -431,6 +432,9 @@ export default function App() {
                 ))}
               </div>
             </section>
+
+            {/* Our Story Carousel */}
+            <StoryCarousel />
 
             {/* Footer */}
             <footer className="relative bg-[#fdf4eb] overflow-hidden select-none">
