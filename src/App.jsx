@@ -460,6 +460,9 @@ export default function App() {
                     className="w-24 h-auto object-contain"
                   />
                 </div>
+                <p className="font-times text-xs text-wedding-gold-dark tracking-[0.2em] uppercase font-bold mb-3 relative z-10">
+                  RAKS ENTERTAINMENT
+                </p>
                 <p className="font-sans text-[10px] text-wedding-text-light tracking-widest uppercase relative z-10">
                   Designed with love by
                 </p>
@@ -470,6 +473,12 @@ export default function App() {
                   className="font-cursive text-wedding-gold-dark text-xl mt-0.5 hover:text-wedding-gold transition-colors relative z-10"
                 >
                   Bee Creatives
+                </a>
+                <a
+                  href="tel:+919950501350"
+                  className="font-sans text-[11px] text-wedding-text-medium tracking-wider mt-0.5 hover:text-wedding-gold-dark transition-colors relative z-10"
+                >
+                  99505 01350
                 </a>
               </div>
             </footer>
