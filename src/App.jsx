@@ -22,6 +22,24 @@ export default function App() {
 
   const videoRef = useRef(null);
   const audioRef = useRef(null);
+  const introFinishedRef = useRef(false);
+  const fallbackTimerRef = useRef(null);
+
+  const finishIntro = () => {
+    if (introFinishedRef.current) return;
+    introFinishedRef.current = true;
+    if (fallbackTimerRef.current) {
+      clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
+    }
+    setInviteMounted(true);
+    setHeroVisible(true);
+    setIntroFading(true);
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      setStage('invite');
+    }, 650);
+  };
 
   const handleOpenInvite = () => {
     if (audioRef.current) {
@@ -30,16 +48,20 @@ export default function App() {
     if (videoRef.current) {
       videoRef.current
         .play()
-        .then(() => {})
+        .then(() => {
+          const dur = videoRef.current?.duration;
+          const waitMs =
+            Number.isFinite(dur) && dur > 0 ? Math.round(dur * 1000) + 500 : 12000;
+          if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
+          fallbackTimerRef.current = setTimeout(() => {
+            finishIntro();
+          }, waitMs);
+        })
         .catch(() => {
-          setInviteMounted(true);
-          setHeroVisible(true);
-          setStage('invite');
+          finishIntro();
         });
     } else {
-      setInviteMounted(true);
-      setHeroVisible(true);
-      setStage('invite');
+      finishIntro();
     }
   };
 
@@ -50,13 +72,24 @@ export default function App() {
     }, 150);
   };
 
+  const handleVideoTimeUpdate = () => {
+    const vid = videoRef.current;
+    if (!vid || introFinishedRef.current) return;
+    if (vid.duration && vid.duration > 0 && vid.currentTime >= vid.duration - 0.15) {
+      finishIntro();
+    }
+  };
+
+  const handleVideoPause = () => {
+    const vid = videoRef.current;
+    if (!vid || introFinishedRef.current) return;
+    if (vid.duration && vid.duration > 0 && vid.currentTime >= vid.duration - 0.5) {
+      finishIntro();
+    }
+  };
+
   const handleVideoEnded = () => {
-    setInviteMounted(true);
-    setHeroVisible(true);
-    setIntroFading(true);
-    setTimeout(() => {
-      setStage('invite');
-    }, 800);
+    finishIntro();
   };
 
   const scrollToScratch = () => {
@@ -79,18 +112,23 @@ export default function App() {
         {/* Intro Cover & Opening Video */}
         {stage === 'intro' && (
           <div
-            className={`absolute top-0 left-0 w-full h-[100dvh] z-50 bg-black flex items-center justify-center overflow-hidden transition-opacity duration-700 ease-in-out ${
+            className={`fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[450px] h-[100dvh] z-50 bg-[#fdf4eb] flex items-center justify-center overflow-hidden transition-opacity duration-700 ease-in-out ${
               introFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
             }`}
+            style={{ touchAction: 'none' }}
           >
             <video
               ref={videoRef}
               src="/Front Page Opening.mp4"
+              poster="/opening-poster.jpg"
               className="w-full h-full object-cover"
               playsInline
+              webkit-playsinline="true"
               muted
               preload="auto"
               onPlaying={handleVideoPlaying}
+              onTimeUpdate={handleVideoTimeUpdate}
+              onPause={handleVideoPause}
               onEnded={handleVideoEnded}
             />
 
@@ -107,9 +145,10 @@ export default function App() {
             {showCover && (
               <div
                 onClick={handleOpenInvite}
-                className={`absolute inset-0 z-40 cursor-pointer select-none flex flex-col items-center justify-center px-4 transition-opacity duration-700 ${
+                className={`absolute inset-0 z-40 bg-[#fdf4eb] bg-cover bg-center cursor-pointer select-none flex flex-col items-center justify-center px-4 transition-opacity duration-700 ${
                   videoPlaying ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 }`}
+                style={{ backgroundImage: "url('/opening-poster.jpg')" }}
                 title="Click to Open Invitation"
               >
                 <div className="mt-56 text-center">
@@ -323,9 +362,6 @@ export default function App() {
                 <h3 className="font-serif text-wedding-text-dark text-xl font-semibold mt-2 mb-1">
                   Leela Bharatiya City
                 </h3>
-                <p className="font-serif italic text-xs text-wedding-text-medium">
-                  11th Feb Events: Hotel Jalpaan, Jayanagar
-                </p>
               </div>
 
               {/* QR Code Scanner (clean, no box) */}

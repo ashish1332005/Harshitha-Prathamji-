@@ -3,25 +3,6 @@ import React, { useEffect, useRef, useState } from 'react';
 const EVENTS = [
   {
     id: 1,
-    date: '11th Feb 2027',
-    dateVenue: 'Venue: Hotel Jalpaan, Jayanagar',
-    title: 'Moong Bikherna',
-    time: '10:30 AM',
-    image: '/Tilak Samaroh.png',
-    description:
-      'An auspicious traditional ritual invoking blessings, prosperity, and joy as the wedding festivities begin.',
-  },
-  {
-    id: 2,
-    date: '11th Feb 2027',
-    title: 'Paat Bithai',
-    time: '11:00 AM',
-    image: '/Haldi.png',
-    description:
-      'A sacred ceremony honoring family traditions, warm blessings, and cherished moments with loved ones.',
-  },
-  {
-    id: 3,
     date: '13th Feb 2027',
     dateVenue: 'Venue: The Leela Bhartiya City, Bangalore',
     title: 'JAPANESE AFFAIR',
@@ -31,7 +12,7 @@ const EVENTS = [
       'A vibrant afternoon celebration filled with fun, style, laughter, and unforgettable memories together.',
   },
   {
-    id: 4,
+    id: 2,
     date: '13th Feb 2027',
     title: 'SITARON KE SANGH JASN-E-ISHQ',
     time: 'Evening 7:00 PM Onwards',
@@ -40,7 +21,7 @@ const EVENTS = [
       'A magical evening under the stars of music, dance, and celebration cheering for the bride & groom!',
   },
   {
-    id: 5,
+    id: 3,
     date: '14th Feb 2027',
     title: 'MAIKE KA PYAR',
     time: '10:00 AM Onwards',
@@ -49,7 +30,7 @@ const EVENTS = [
       'A heartwarming morning celebrating the love, warmth, and blessings of family and togetherness.',
   },
   {
-    id: 6,
+    id: 4,
     date: '14th Feb 2027',
     title: 'THE BEGINNING OF THE CELEBRATION',
     subtitle: '(Baraat Swagat)',
@@ -59,7 +40,7 @@ const EVENTS = [
       'A grand and joyful procession filled with lively music, energetic dancing, and a warm family welcome.',
   },
   {
-    id: 7,
+    id: 5,
     date: '14th Feb 2027',
     title: 'FOREVER THE FINAL FETE',
     time: '7:00 PM Onwards',
@@ -68,7 +49,7 @@ const EVENTS = [
       'An elegant evening to celebrate the union of two families with a gala dinner and joyous revelry.',
   },
   {
-    id: 8,
+    id: 6,
     date: '15th Feb 2027',
     title: 'Phera - THE TRADITIONAL VOWS',
     time: 'Morning 10:00 AM',
