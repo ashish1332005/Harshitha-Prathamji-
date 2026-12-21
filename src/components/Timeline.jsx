@@ -6,6 +6,7 @@ const EVENTS = [
     date: '13th Feb 2027',
     dateVenue: 'Venue: The Leela Bhartiya City, Bangalore',
     title: 'JAPANESE AFFAIR',
+    subtitle: '( Carnival )',
     time: '11:00 AM Onwards',
     image: '/Carnival.png',
     description:
@@ -15,6 +16,7 @@ const EVENTS = [
     id: 2,
     date: '13th Feb 2027',
     title: 'SITARON KE SANGH JASN-E-ISHQ',
+    subtitle: '( Sangeet )',
     time: 'Evening 7:00 PM Onwards',
     image: '/Sangeet.png',
     description:
@@ -24,6 +26,7 @@ const EVENTS = [
     id: 3,
     date: '14th Feb 2027',
     title: 'MAIKE KA PYAR',
+    subtitle: '( Mayra )',
     time: '10:00 AM Onwards',
     image: '/Samdhi Milan & Varmala.png',
     description:
