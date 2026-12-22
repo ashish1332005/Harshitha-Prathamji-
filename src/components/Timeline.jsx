@@ -46,6 +46,7 @@ const EVENTS = [
     id: 5,
     date: '14th Feb 2027',
     title: 'FOREVER THE FINAL FETE',
+    subtitle: '( Varmala & Reception )',
     time: '7:00 PM Onwards',
     image: '/Reception.png',
     description:
@@ -54,7 +55,8 @@ const EVENTS = [
   {
     id: 6,
     date: '15th Feb 2027',
-    title: 'Phera - THE TRADITIONAL VOWS',
+    title: 'THE TRADITIONAL VOWS',
+    subtitle: '( Phera )',
     time: 'Morning 10:00 AM',
     image: '/Pheras.png',
     description:
