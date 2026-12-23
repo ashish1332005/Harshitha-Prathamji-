@@ -182,14 +182,19 @@ export default function App() {
               <div className="absolute bottom-0 left-0 right-0 h-4 bg-[#fdf4eb] pointer-events-none z-10" />
 
               <img
-                src="/Left Flowers.webp"
-                alt="Left Flowers Decorative"
-                className="absolute bottom-0 left-0 w-36 h-auto pointer-events-none select-none z-20 origin-bottom-left animate-sway-left"
+                src="/maison/roses-top-left-D0RRxzlV.png"
+                alt="Top Left Roses"
+                className="maison-rose-tl"
               />
               <img
-                src="/Right Flowers.webp"
-                alt="Right Flowers Decorative"
-                className="absolute bottom-0 right-0 w-36 h-auto pointer-events-none select-none z-20 origin-bottom-right animate-sway-right"
+                src="/maison/vase-left-DfaX_fU4.png"
+                alt="Left Flower Vase"
+                className="maison-vase-l"
+              />
+              <img
+                src="/maison/vase-right-BfgTPz8l.png"
+                alt="Right Flower Vase"
+                className="maison-vase-r"
               />
 
               <div

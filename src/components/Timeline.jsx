@@ -89,8 +89,28 @@ export default function Timeline() {
   }, []);
 
   return (
-    <div className="py-16 px-4 bg-[#fdf4eb] overflow-hidden select-none">
-      <div className="text-center mb-10">
+    <div
+      className="relative py-16 px-4 bg-[#fdf4eb] overflow-hidden select-none"
+      style={{ paddingTop: '9rem' }}
+    >
+      {/* La Maison Doree crystal-draped curtains */}
+      <img
+        src="/maison/curtain-left-new-C9yBPbWK.png"
+        alt=""
+        className="curtain-left"
+      />
+      <img
+        src="/maison/curtain-center-new-EwKr26ZU.png"
+        alt=""
+        className="curtain-center"
+      />
+      <img
+        src="/maison/curtain-right-new-Dusl3IYi.png"
+        alt=""
+        className="curtain-right"
+      />
+
+      <div className="relative z-20 text-center mb-10">
         <h2 className="font-cursive text-wedding-gold-dark text-4xl mb-1">Wedding Timeline</h2>
         <div className="flex justify-center items-center mt-2 select-none">
           <img
