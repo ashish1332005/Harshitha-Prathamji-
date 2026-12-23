@@ -6,17 +6,3 @@
 .rsvp-item{display:flex;flex-direction:column;align-items:center;padding-bottom:0.85rem;border-bottom:1px solid rgba(221,178,108,0.3);}
 .rsvp-item:last-child{border-bottom:none;padding-bottom:0;}
 .venue-note{margin-top:0.25rem;display:inline-block;}
-@keyframes curtainSwayLeft{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2deg)}}
-@keyframes curtainSwayCenter{0%,100%{transform:translateX(-50%) rotate(0deg)}50%{transform:translateX(-50%) rotate(-1.2deg)}}
-@keyframes curtainSwayRight{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-2deg)}}
-@keyframes maisonFloatLeft{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-3px)}}
-@keyframes maisonFloatRight{0%,100%{transform:rotate(0deg) translateY(0)}50%{transform:rotate(-1.5deg) translateY(3px)}}
-.curtain-left{position:absolute;top:0;left:-4%;width:48%;max-width:none;pointer-events:none;user-select:none;z-index:30;transform-origin:top left;animation:curtainSwayLeft 6s ease-in-out infinite;}
-.curtain-center{position:absolute;top:0;left:50%;width:72%;height:auto;max-width:none;pointer-events:none;user-select:none;z-index:40;transform-origin:top center;animation:curtainSwayCenter 8s ease-in-out infinite;}
-.curtain-right{position:absolute;top:0;right:-4%;width:48%;max-width:none;pointer-events:none;user-select:none;z-index:30;transform-origin:top right;animation:curtainSwayRight 7s ease-in-out infinite;}
-.pillar-left{position:absolute;left:-8%;top:-1%;height:102%;width:auto;max-width:none;pointer-events:none;user-select:none;z-index:1;}
-.pillar-right{position:absolute;right:-8%;top:-1%;height:102%;width:auto;max-width:none;pointer-events:none;user-select:none;z-index:1;}
-.maison-rose-tl{position:absolute;top:-12px;left:-20px;width:136px;height:auto;pointer-events:none;user-select:none;z-index:25;animation:maisonFloatLeft 10s ease-in-out infinite;}
-.maison-rose-br{position:absolute;bottom:-12px;right:-20px;width:136px;height:auto;pointer-events:none;user-select:none;z-index:25;animation:maisonFloatRight 12s ease-in-out infinite;}
-.maison-vase-l{position:absolute;bottom:0;left:-14px;width:118px;height:auto;pointer-events:none;user-select:none;z-index:20;}
-.maison-vase-r{position:absolute;bottom:0;right:-14px;width:118px;height:auto;pointer-events:none;user-select:none;z-index:20;}
